@@ -1,0 +1,34 @@
+{
+  "name": "quote-reply",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reply to parts of a Claude Code reply: select text in the transcript, press a key, type a comment; every quote with its comment goes out as one prompt.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "vitest run --dir tests && npm run test:hooks",
+    "test:unit": "vitest run --dir tests",
+    "test:hooks": "command -v claude >/dev/null 2>&1 || { echo 'NOT RUN: missing claude'; exit 3; }; claude plugin test plugins/quote-reply",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.hooks.json",
+    "validate:plugin": "command -v claude >/dev/null 2>&1 || { echo 'NOT RUN: missing claude'; exit 3; }; claude plugin validate --strict plugins/quote-reply",
+    "release:check": "scripts/release-check.sh",
+    "check:structure": "node scripts/check-structure.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "typescript": "5.9.3",
+    "vitest": "4.1.11"
+  },
+  "keywords": [
+    "claude-code",
+    "claude-code-plugin",
+    "quote",
+    "reply",
+    "function-hooks",
+    "claude-mods",
+    "professor"
+  ]
+}

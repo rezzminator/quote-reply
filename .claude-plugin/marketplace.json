@@ -1,0 +1,23 @@
+{
+  "name": "professor",
+  "description": "Reply to parts of a Claude Code reply: select, comment, and send every quote with its comment as one prompt.",
+  "owner": {
+    "name": "rezzminator",
+    "url": "https://github.com/rezzminator/quote-reply"
+  },
+  "plugins": [
+    {
+      "name": "quote-reply",
+      "source": "./plugins/quote-reply",
+      "description": "Reply to parts of a Claude Code reply: select, comment, and send every quote with its comment as one prompt.",
+      "homepage": "https://github.com/rezzminator/quote-reply",
+      "license": "MIT",
+      "keywords": [
+        "claude-code",
+        "quote",
+        "reply",
+        "function-hooks"
+      ]
+    }
+  ]
+}
