@@ -1,6 +1,6 @@
 {
   "name": "quote-reply",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Reply to parts of a Claude Code reply: select text in the transcript, press a key, type a comment; every quote with its comment goes out as one prompt.",
   "type": "module",

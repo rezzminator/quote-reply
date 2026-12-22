@@ -1,6 +1,6 @@
 {
   "name": "quote-reply",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Reply to parts of a reply: select text in the transcript, press alt+r or run /quote-reply, type a comment and press Enter to keep it as a chip above the prompt; a final Enter sends every quote with its comment as one prompt.",
   "license": "MIT",
   "author": {
