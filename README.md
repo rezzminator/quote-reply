@@ -61,7 +61,7 @@ closing text
 ## Install the plugin
 
 ```sh
-claude plugin marketplace add rezzminator/quote-reply
+claude plugin marketplace add rezzminator/professor
 claude plugin install quote-reply@professor
 ```
 
