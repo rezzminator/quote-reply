@@ -32,6 +32,14 @@ export function turnsBack(messages: readonly SessionMessage[], requestId: string
   return n;
 }
 
+/**
+ * The log row of a transcript read that threw `cause`. No session bound (a headless or not yet mounted Claude Code)
+ * is a normal state nobody has to act on; anything else is a warning.
+ */
+export function rowsFailure(cause: string): { level: 'info' | 'warning'; event: 'rows-no-session' | 'rows-unreadable' } {
+  return cause.includes('no session is bound') ? { level: 'info', event: 'rows-no-session' } : { level: 'warning', event: 'rows-unreadable' };
+}
+
 function block(reply: QuoteReplyReply, label: string | undefined): string {
   const quote = quoteClean(reply.quote).split('\n').map((line) => (line === '' ? '>' : `> ${line}`));
   return [...(label === undefined ? [] : [label]), ...quote, ...(reply.comment === '' ? [] : [reply.comment])].join('\n');

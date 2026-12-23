@@ -70,6 +70,7 @@ suite('libexec/doctor', () => {
       row('2026-12-01T10:56:11.123Z', 'band-stale', 'drawing the band failed: EACCES') +
       row('2026-12-01T10:57:00.000Z', 'key-failed', 'the reply key failed: EACCES') +
       row('2026-12-01T10:00:00.000Z', 'unlisted-warning', 'x') + row('2026-12-01T10:00:01.000Z', 'unlisted-warning', 'y'));
+    writeFileSync(join(dir, 'info.jsonl'), row('2026-12-01T10:00:02.000Z', 'rows-no-session', 'no session is bound'));
     expect(doctor({ PLUGIN_LOG_DIR: `${root}/`, HOME: home }).lines.slice(1, 8)).toEqual([
       `FAIL errors: 2 plugin-log-rows-dropped rows since ${SINCE}, last 2026-12-01T09:30:00Z: 3 unwritten rows were dropped past the hold — fix: make the plugin log folder writable and clear a stale lock`,
       `FAIL errors: 1 submit-failed rows since ${SINCE}, last 2026-12-01T08:30:00Z: sending the quotes failed: EACCES — fix: read the named cause; the prompt went as typed, send the quotes again`,
