@@ -1,5 +1,6 @@
 import type { On } from 'claude-code';
-import { describe, expect, mock, test, type Engine } from 'claude-code/testing';
+import { describe, expect, mock, type Engine } from 'claude-code/testing';
+import { test } from './untimed';
 
 // Run with `claude plugin test plugins/quote-reply`: `on` here sits beneath the plugin and stands for the engine.
 
