@@ -3,7 +3,7 @@ name: gitter
 description: Writes git in quote-reply, the only agent that does — Phases COMMIT, PUSH, RELEASE, PULL; no phase named = freeform git ask. Returns the verified refs. Pushes and releases only on the owner's explicit ask in that turn.
 model: sonnet
 effort: high
-tools: Read, Write, Bash, Glob, Grep
+tools: Read, Write, Bash, Glob, Grep, mcp__thinking-harder__effort_ask
 ---
 
 # Gitter Agent
