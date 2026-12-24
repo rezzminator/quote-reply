@@ -2,7 +2,7 @@ import type { EngineInterface, Register, SessionMessage } from 'claude-code';
 import type { QuoteReplyDraft } from '../contract';
 import { bandRows, hintTail, pendingRows } from '../src/band';
 import { COMMAND_SPEC, commandParse, USAGE } from '../src/command';
-import { compose, labelText, turnsBack } from '../src/compose';
+import { compose, labelText, rowsFailure, turnsBack } from '../src/compose';
 import { DRAFT_EMPTY, draftEnter, draftEscape, draftKey, draftRead, draftRemove, draftSubmit } from '../src/draft';
 import { KEY_CHORDS, KEY_LETTERS, keyIsReply, MAC_OPTION, resolveOptions, type KeyPress, type Options } from '../src/options';
 import { levelRow, onScreen, pluginLogDir, PluginLogQueue, type FlushResult, type PluginLogIo, type PluginLogLevel } from '../src/plugin-log';
@@ -132,7 +132,10 @@ async function rowsRefresh(st: State, $: EngineInterface, where: string): Promis
     const read = await $.session.messages({ last: LABEL_ROWS });
     if (Array.isArray(read)) st.rows = read;
     else plog(st, $, 'warning', 'rows-denied', `reading the transcript was refused (${JSON.stringify(read)}); quotes go out with labels from the last read`, where);
-  } catch (error) { fault(st, $, 'warning', 'rows-unreadable', where, error, `quote-reply: reading the transcript failed; quotes go out without their label: ${message(error)}`); }
+  } catch (error) {
+    const { level, event } = rowsFailure(message(error));
+    fault(st, $, level, event, where, error, `quote-reply: reading the transcript failed; quotes go out without their label: ${message(error)}`);
+  }
 }
 
 function composeNow(st: State, replies: QuoteReplyDraft['replies'], closing: string): string {

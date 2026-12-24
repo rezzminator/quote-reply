@@ -1,5 +1,6 @@
 import type { On } from 'claude-code';
-import { describe, expect, mock, test, type Engine } from 'claude-code/testing';
+import { describe, expect, mock, type Engine } from 'claude-code/testing';
+import { test } from './untimed';
 
 // Run with `claude plugin test plugins/quote-reply`: `on` here sits beneath the plugin and stands for the engine.
 
@@ -27,8 +28,13 @@ function world(on: On) {
     prompts: [] as string[],
     toasts: [] as string[],
     fillFails: false,
+    readFails: false,
+    /** The first `rows-*` log row the plugin hands its writer. */
+    logged: undefined as unknown as Promise<{ level: string; event: string }>,
     tail: undefined as string | undefined,
   };
+  let log: (row: { level: string; event: string }) => void = () => {};
+  w.logged = new Promise((resolve) => { log = resolve; });
   mock.env(on, { HOME: '/home-test' });
   mock.clock(on, { now: T0 });
   on('ui.selection', async () => ({ value: w.selection }) as never);
@@ -38,9 +44,16 @@ function world(on: On) {
     w.box = e.text;
     return { isFilled: true, text: w.box, cursor: w.box.length } as never;
   });
-  on('session.messages', async () => ({ value: ROWS }) as never);
+  on('session.messages', async () => {
+    // The kit skips a test hook that throws: the plugin's read then rejects, nothing beneath answering it.
+    if (w.readFails) throw new Error('unreadable');
+    return { value: ROWS } as never;
+  });
   on('session.id', async () => ({ value: 'sess-1' }));
-  on('process.run', async () => ({ value: { exitCode: 0, stdout: '', stderr: '', isStdoutTruncated: false, isStderrTruncated: false } }) as never);
+  on('process.run', async (_$, e) => {
+    for (const arg of e.argv) if (arg.startsWith('{"ts"') && arg.includes('"event":"rows-')) log(JSON.parse(arg));
+    return { value: { exitCode: 0, stdout: '', stderr: '', isStdoutTruncated: false, isStderrTruncated: false } } as never;
+  });
   on('fs.stat', async () => { throw new Error('ENOENT'); });
   on('ui.toast', async (_$, e) => { w.toasts.push(e.text ?? ''); return { value: undefined } as never; });
   on('ui.invalidate', async () => ({ value: undefined }) as never);
@@ -166,5 +179,13 @@ describe('quote-reply', () => {
     w.fillFails = true;
     await submit($, w, 'typed past the key');
     expect([w.prompts, await band($), await hint($, w)]).toEqual([['typed past the key'], ['┃ Every evening, Oskar walked the same route. He carried a long brass pole.'], '↳ Enter keeps your reply · Esc cancels']);
+  });
+
+  test('a transcript read that throws logs rows-unreadable at warning', async ($, on) => {
+    const w = world(on);
+    w.readFails = true;
+    await start($);
+    const row = await w.logged;
+    expect([row.level, row.event]).toEqual(['warning', 'rows-unreadable']);
   });
 });

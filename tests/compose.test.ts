@@ -1,6 +1,6 @@
 import type { SessionMessage } from 'claude-code';
 import { describe, expect, it } from 'vitest';
-import { compose, labelText, turnsBack } from '../plugins/quote-reply/src/compose';
+import { compose, labelText, rowsFailure, turnsBack } from '../plugins/quote-reply/src/compose';
 
 const GOLDEN = 'On your last reply:\n> Every evening, Oskar walked the same route.\n> He carried a long brass pole.\nA reply to this part\n\nOn your reply 2 turns back:\n> VERDICT: The lamps are lit.\nA last one here\n\nclosing text';
 const one = { quote: 'Every evening, Oskar walked the same route.\nHe carried a long brass pole.', comment: 'A reply to this part', requestId: 'r1' };
@@ -37,5 +37,16 @@ describe('labels', () => {
     ['no row', undefined, undefined],
   ])('%s: %j is %j turns back', (_name, id, n) => {
     expect(turnsBack(rows, id)).toBe(n);
+  });
+});
+
+// The hook kit cannot hand the plugin a chosen error, so the two causes are told apart here.
+describe('rowsFailure', () => {
+  it.each([
+    ['$.session.messages is not available in this mode: no session is bound in this process (the REPL has not mounted and no headless session is built); catch it and carry on', 'info', 'rows-no-session'],
+    ['EACCES: the transcript file is unreadable', 'warning', 'rows-unreadable'],
+    ['', 'warning', 'rows-unreadable'],
+  ])('%j is %s %s', (cause, level, event) => {
+    expect(rowsFailure(cause)).toEqual({ level, event });
   });
 });

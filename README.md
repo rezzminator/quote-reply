@@ -4,7 +4,7 @@
 
 **Claude Code plugin: claude.ai's "reply to this part", in Claude Code. Select text in the transcript, press `alt+r`, type a comment, and send every quote with its comment as one prompt**
 
-[![version](https://img.shields.io/badge/version-0.1.1-blue)](CHANGELOG.md) [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Built with Professor](https://img.shields.io/badge/Built%20with-Professor-8A2BE2)](https://github.com/rezzminator/professor)
+[![version](https://img.shields.io/badge/version-0.2.0-blue)](CHANGELOG.md) [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Built with Professor](https://img.shields.io/badge/Built%20with-Professor-8A2BE2)](https://github.com/rezzminator/professor)
 
 [Use](#use-it) · [Install](#install-the-plugin) · [Options](#options) · [Limits](#known-limits) · [Contributing](CONTRIBUTING.md)
 
@@ -61,7 +61,7 @@ closing text
 ## Install the plugin
 
 ```sh
-claude plugin marketplace add rezzminator/quote-reply
+claude plugin marketplace add rezzminator/professor
 claude plugin install quote-reply@professor
 ```
 
