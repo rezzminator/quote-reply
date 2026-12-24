@@ -2,7 +2,7 @@
 
 Every release of quote-reply. Versions follow [semantic versioning](https://semver.org); each release is the `main` commit tagged `quote-reply--v<version>`, with a GitHub release carrying the section below.
 
-## [Unreleased]
+## [0.2.0] — 2026-12-24
 
 ### Added
 
@@ -11,6 +11,10 @@ Every release of quote-reply. Versions follow [semantic versioning](https://semv
 ### Changed
 
 - Development: the tests carry no time limit and judge no elapsed time, so a slow machine no longer fails them; `vitest` 5.1.2, TypeScript 7.1.2, and Node 22.12 or newer to run them.
+
+### Fixed
+
+- A transcript read with no session bound is logged as an info row, not a warning.
 
 ## [0.1.1] — 2026-12-22
 
