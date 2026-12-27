@@ -69,6 +69,7 @@ Or inside Claude Code: `/plugin install quote-reply --marketplace rezzminator/pr
 - Needs Claude Code 2.1.333 or later.
 - Update by hand: `claude plugin update quote-reply@professor`. Remove: `claude plugin uninstall quote-reply@professor`.
 - Sends nothing.
+- The install may end with `userConfig options not yet set`: nothing to do, every option has a default.
 
 To try a checkout, load it with `claude --plugin-dir plugins/quote-reply`.
 
