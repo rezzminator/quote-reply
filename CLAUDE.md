@@ -6,11 +6,11 @@ Where Vocabulary or Runtime disagrees with the code on a path, command or conven
 
 # Vocabulary
 
-- marketplace: the repo root's listing, marketplace name `professor`; the plugin installs as `quote-reply@professor` · `.claude-plugin/marketplace.json`
+- marketplace: the repo root's listing, marketplace name `quote-reply`; the plugin installs as `quote-reply@professor` from Professor's marketplace, `quote-reply@quote-reply` from this one · `.claude-plugin/marketplace.json`
 - plugin: everything that installs and nothing else, since the official plugin directory scans only this folder; its `tests/` is the one dev folder `claude plugin test` requires there · `plugins/quote-reply/`
 - manifest: version, `userConfig` and icon · `plugins/quote-reply/.claude-plugin/plugin.json`
 - hooks module: the one module `hooks.json` loads, a thin adapter over the pure functions · `plugins/quote-reply/hooks/quote-reply.tsx`
-- pure functions: every decision, unit-tested — `draft`, `compose`, `band`, `options`, `command`, `plugin-log`, `version` · `plugins/quote-reply/src/`
+- pure functions: every decision, unit-tested — `draft`, `compose`, `band`, `options`, `command`, `plugin-log`, `version`, and `auto-update`, its I/O handed in · `plugins/quote-reply/src/`
 - draft: the chips waiting and the quote waiting for its comment, one `$.state` value kept with the transcript · `plugins/quote-reply/contract.d.ts`, `plugins/quote-reply/src/draft.ts`
 - chip: one quote with its comment, held in the band above the prompt · `plugins/quote-reply/src/band.ts`
 - compose: the one function writing the prompt the chips send · `plugins/quote-reply/src/compose.ts`
@@ -61,7 +61,8 @@ Where Vocabulary or Runtime disagrees with the code on a path, command or conven
 - `$` is passed only to functions declared at the top level of the hooks module, always spelled `$.noun.event(...)`, and `$.env` names are string literals: Claude Code checks this statically and otherwise loads the module with zero hooks. `npm run validate:plugin` catches it.
 - Every option is also a variable `QUOTE_REPLY_{OPTION}`: variable > option (`pluginConfigs`, `/config`) > default; unset or blank is absent; a bad value is named in the log and the default applies. A new option adds its `ENV` entry (`plugins/quote-reply/src/options.ts`), its literal `$.env.get` in the hooks module, its `userConfig` key, its README row and its case in `tests/options.test.ts`.
 - Standalone: no Professor path, agent or wording in the plugin's code or a file it writes; credit only in the README and manifest. `npm run check:structure` fails `professor` or `pfm` in `plugins/quote-reply/{hooks,src}/`.
-- The plugin sends nothing anywhere: no install count, no auto-update, no telemetry.
+- The plugin sends nothing anywhere: no install count, no telemetry.
+- At the first session start in a config directory the plugin turns on Claude Code's auto-update for its marketplace in `settings.json`, once: an `autoUpdate` the user set, before or after, stays · `plugins/quote-reply/src/auto-update.ts`
 
 ## Branches and releases
 

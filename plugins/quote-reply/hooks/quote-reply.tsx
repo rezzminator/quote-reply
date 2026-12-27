@@ -1,5 +1,6 @@
 import type { EngineInterface, Register, SessionMessage } from 'claude-code';
 import type { QuoteReplyDraft } from '../contract';
+import { autoUpdateStart, type AutoUpdateIo } from '../src/auto-update';
 import { bandRows, hintTail, pendingRows } from '../src/band';
 import { COMMAND_SPEC, commandParse, USAGE } from '../src/command';
 import { compose, labelText, rowsFailure, turnsBack } from '../src/compose';
@@ -174,10 +175,21 @@ function bandRemove(st: State, $: EngineInterface, index: number): void {
   void draftWrite(st, $, draftRemove(st.draft, index), 'bandRemove');
 }
 
+// The marketplace auto-update's engine, built here so no `$` crosses an import; $.env.get takes only a literal name.
+function autoUpdateIo($: EngineInterface): AutoUpdateIo {
+  return {
+    env: { xdgStateHome: () => $.env.get('XDG_STATE_HOME'), home: () => $.env.get('HOME'), configDir: () => $.env.get('CLAUDE_CONFIG_DIR'), disableAutoupdater: () => $.env.get('DISABLE_AUTOUPDATER') },
+    exists: (path) => $.fs.exists(path),
+    read: (path) => $.fs.read(path),
+    run: (argv, timeoutMs, stdin) => $.process.run(argv, stdin === undefined ? { timeoutMs } : { timeoutMs, stdin }),
+  };
+}
+
 export const register: Register = (on, config) => {
   const st: State = { options: resolveOptions({}), draft: DRAFT_EMPTY, rows: [], writeWork: Promise.resolve(), logWork: Promise.resolve(), logFailed: false };
 
   on('session.start', async ($, e, next) => {
+    autoUpdateStart(autoUpdateIo($), (level, event, msg, where, detail) => plog(st, $, level, event, msg, where, detail));
     try { await loadOptions(st, $, config); }
     catch (error) { fault(st, $, 'error', 'options-unreadable', 'session.start', error, `quote-reply: reading the reply key failed, ${st.options.key} applies: ${message(error)}`); }
     await commandRegister(st, $);
