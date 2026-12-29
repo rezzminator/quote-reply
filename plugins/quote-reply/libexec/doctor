@@ -26,6 +26,7 @@ draft-write-failed|FAIL|send the waiting quotes before the session ends; read th
 enter-failed|WARN|press Enter again; read the named cause
 key-failed|WARN|run /quote-reply instead; read the named cause
 log-capped|WARN|lower the row rate; the writer moved the full file aside
+marketplace-auto-update-failed|WARN|read the named cause; the next session start tries again
 options-unreadable|FAIL|reload the plugin (/reload-plugins) or restart the session
 plugin-log-rows-dropped|FAIL|make the plugin log folder writable and clear a stale lock
 rows-denied|WARN|allow the plugin to read the transcript; quotes go out with labels from the last read meanwhile

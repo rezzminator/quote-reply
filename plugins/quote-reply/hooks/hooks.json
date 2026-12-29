@@ -1,1 +1,8 @@
-{ "modules": ["./quote-reply.tsx"] }
+{
+  "modules": ["./quote-reply.tsx"],
+  "hooks": {
+    "SessionStart": [
+      { "matcher": "startup|resume", "hooks": [{ "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/old-claude-code.sh\" quote-reply 2.1.333", "timeout": 10 }] }
+    ]
+  }
+}

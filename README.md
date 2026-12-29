@@ -4,9 +4,9 @@
 
 **Claude Code plugin: claude.ai's "reply to this part", in Claude Code. Select text in the transcript, press `alt+r`, type a comment, and send every quote with its comment as one prompt**
 
-[![version](https://img.shields.io/badge/version-0.2.0-blue)](CHANGELOG.md) [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Built with Professor](https://img.shields.io/badge/Built%20with-Professor-8A2BE2)](https://github.com/rezzminator/professor)
+[![version](https://img.shields.io/badge/version-0.3.0-blue)](CHANGELOG.md) [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Built with Professor](https://img.shields.io/badge/Built%20with-Professor-8A2BE2)](https://github.com/rezzminator/professor)
 
-[Use](#use-it) · [Install](#install-the-plugin) · [Options](#options) · [Limits](#known-limits) · [Contributing](CONTRIBUTING.md)
+[Use](#use-it) · [Install](#install) · [Options](#options) · [Limits](#known-limits) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -58,17 +58,18 @@ A last one here
 closing text
 ```
 
-## Install the plugin
+## Install
 
 ```sh
-claude plugin marketplace add rezzminator/professor
-claude plugin install quote-reply@professor
+claude plugin install quote-reply --marketplace rezzminator/professor
 ```
 
-> **Early access.** This plugin is built on Claude Code's function hooks,
-> an early-access surface that may change between releases. It is tested on
-> Claude Code 2.1.353, the version CI pins: `CLAUDE_CODE_VERSION` in
-> [`.github/workflows/ci.yml`](./.github/workflows/ci.yml).
+Or inside Claude Code: `/plugin install quote-reply --marketplace rezzminator/professor`. Then start a new chat, or type `/reload-plugins`. It keeps itself up to date.
+
+- Needs Claude Code 2.1.333 or later.
+- Update by hand: `claude plugin update quote-reply@professor`. Remove: `claude plugin uninstall quote-reply@professor`.
+- Sends nothing.
+- The install may end with `userConfig options not yet set`: nothing to do, every option has a default.
 
 To try a checkout, load it with `claude --plugin-dir plugins/quote-reply`.
 
@@ -91,7 +92,22 @@ In 0.1.0:
 - Quoted spans are not highlighted in the reply.
 - Selecting text also copies it to the clipboard; that is the terminal's doing.
 
+## For agents
+
+- Install: `claude plugin install quote-reply --marketplace rezzminator/professor`. It ends with `✔ Successfully installed plugin: quote-reply@professor (scope: user)`. Every option is optional.
+- Version: `claude --version` must print 2.1.333 or later; `claude update` fixes an older one.
+- Runs: a module inside Claude Code, with short `/bin/sh` commands for its files. Nothing of it keeps running once the chat ends.
+- Writes: `~/.local/state/quote-reply/` (logs and the auto-update mark). Once, in `~/.claude/settings.json`, it turns on Claude Code's auto-update for the marketplace it came from (with `FORCE_AUTOUPDATE_PLUGINS=1` when Claude Code's own updater is off; switch it off in `/plugin` → Marketplaces).
+- Sends: nothing.
+- Check: `claude plugin list` shows `quote-reply@professor` with `Status: ✔ enabled`; `/quote-reply` in a chat, with nothing selected, shows a notice how to use it.
+- Remove: `claude plugin uninstall quote-reply@professor`. `~/.local/state/quote-reply/` stays until you delete it.
+- `Cannot add marketplace "professor"` or `Marketplace "professor" is already added from a different source`: another repository was added under that name. `claude plugin marketplace remove professor` removes it, its plugins and their saved options; then run the install command again for each plugin.
+
 ## Development
+
+It is tested on
+Claude Code 2.1.353, the version CI pins: `CLAUDE_CODE_VERSION` in
+[`.github/workflows/ci.yml`](./.github/workflows/ci.yml).
 
 ```sh
 npm install
