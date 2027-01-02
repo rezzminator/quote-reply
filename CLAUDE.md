@@ -20,7 +20,6 @@ Where Vocabulary or Runtime disagrees with the code on a path, command or conven
 - structure check: the leak scan and the standalone scan · `scripts/check-structure.mjs`
 - release check: the version places, the README's tested-on Claude Code, the dated CHANGELOG section · `scripts/release-check.sh`
 - CI: `ci.yml` the one check, `check.yml` the same `check` job on demand, `publish.yml` the release · `.github/workflows/`
-- gitter: the one git writer · `.claude/agents/gitter.md`
 
 # Runtime
 
@@ -50,7 +49,6 @@ Where Vocabulary or Runtime disagrees with the code on a path, command or conven
 
 ## Git
 
-- Git writes go through gitter.
 - Every change lands on `develop`, by a commit or a pull request; never force-push or delete `develop`.
 
 ## Code
